@@ -56,6 +56,7 @@ export function NotificationHost(): JSX.Element | null {
   return (
     <View pointerEvents="box-none" style={styles.root}>
       <Animated.View
+        testID="toast.root"
         style={[
           styles.card,
           {
@@ -72,12 +73,16 @@ export function NotificationHost(): JSX.Element | null {
         >
           <View style={styles.content}>
             {top.title ? (
-              <Text style={[styles.title, { color: text }]} numberOfLines={1}>
+              <Text testID="toast.title" style={[styles.title, { color: text }]} numberOfLines={1}>
                 {top.title}
               </Text>
             ) : null}
 
-            <Text style={[styles.message, { color: top.title ? subText : text }]} numberOfLines={3}>
+            <Text
+              testID="toast.message"
+              style={[styles.message, { color: top.title ? subText : text }]}
+              numberOfLines={3}
+            >
               {top.message}
             </Text>
           </View>

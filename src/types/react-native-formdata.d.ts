@@ -7,6 +7,14 @@ declare global {
     type: string;
   };
 
+  interface Window {
+    __E2E_FILE__?: {
+      name: string;
+      type: string;
+      dataUrl: string;
+    };
+  }
+
   interface FormData {
     append(name: string, value: string | Blob | File | ReactNativeFormDataFile): void;
     append(

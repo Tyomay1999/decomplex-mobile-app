@@ -26,7 +26,10 @@ export function MyApplicationsScreen(): JSX.Element {
 
   if (!h.user) {
     return (
-      <View style={[styles.container, { backgroundColor: theme.background }]}>
+      <View
+        testID="myApplications.screen"
+        style={[styles.container, { backgroundColor: theme.background }]}
+      >
         <GuestGate
           theme={theme}
           t={h.t}
@@ -61,7 +64,10 @@ export function MyApplicationsScreen(): JSX.Element {
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View
+      testID="myApplications.screen"
+      style={[styles.container, { backgroundColor: theme.background }]}
+    >
       <View style={[styles.statusBar, { backgroundColor: theme.surface }]} />
 
       <TopBar

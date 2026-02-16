@@ -3,7 +3,7 @@ import { Animated, Modal, Platform, Pressable, ScrollView, Text, View } from "re
 import type { TFunction } from "i18next";
 import { filterSheetStyles as styles } from "./styles";
 
-type Option<T> = { key: string; value: T; label: string };
+type Option<T> = Readonly<{ key: string; value: T; label: string }>;
 
 type Props<T> = {
   visible: boolean;
@@ -16,7 +16,7 @@ type Props<T> = {
   title: string;
   jobTypeLabel: string;
 
-  options: Array<Option<T>>;
+  options: ReadonlyArray<Option<T>>;
   value: T;
   onChange: (v: T) => void;
 

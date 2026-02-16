@@ -31,6 +31,7 @@ export function HomeScreen(): JSX.Element {
   }, [h.initialLoading, h.listState.isFetching, h.listState.isError, h.items.length]);
 
   const showInlineState = !h.initialLoading && (h.listState.isError || isEmpty);
+  const showList = !h.initialLoading && !showInlineState;
 
   const hasActiveSearchOrFilters = useMemo(() => {
     const hasSearch = h.search.trim().length > 0;
@@ -106,7 +107,7 @@ export function HomeScreen(): JSX.Element {
       />
 
       {h.initialLoading ? (
-        <View style={styles.listContent}>
+        <View testID="home.skeleton" style={styles.listContent}>
           {skeletons.map((key) => (
             <VacancyCardSkeleton
               key={key}
@@ -207,7 +208,7 @@ export function HomeScreen(): JSX.Element {
         </View>
       ) : null}
 
-      {!h.initialLoading ? (
+      {showList ? (
         <FlatList
           testID="home.list"
           data={h.items}

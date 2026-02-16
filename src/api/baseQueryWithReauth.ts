@@ -16,7 +16,6 @@ import type { RefreshDataDto } from "../features/auth/authTypes";
 import { resetToLogin } from "../navigation/navigationRef";
 
 const mutex = new Mutex();
-
 const rawBaseQuery = fetchBaseQuery({
   baseUrl: env.apiBaseUrl,
   prepareHeaders: (headers, api) => {

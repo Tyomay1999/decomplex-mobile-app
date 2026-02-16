@@ -16,7 +16,7 @@ type Theme = {
   textTertiary: string;
 };
 
-type JobTypeOption = { key: string; value: string | null; label: string };
+type JobTypeOption = Readonly<{ key: string; value: string | null; label: string }>;
 
 type ListState = {
   isFetching: boolean;
@@ -48,11 +48,11 @@ type HookModel = {
   openFilters: () => void;
   closeFilters: () => void;
 
-  sheetAnim: unknown;
+  sheetAnim: object;
   sheetHeight: number;
   platformIsIOS: boolean;
 
-  jobTypeOptions: JobTypeOption[];
+  jobTypeOptions: ReadonlyArray<JobTypeOption>;
 
   jobType: string | null;
   salaryOnly: boolean;
@@ -98,10 +98,7 @@ const mockT: HookModel["t"] = (key, opts) => {
   return key;
 };
 
-const makeVacancy = (id: string): VacancyDto =>
-  ({
-    id,
-  }) as unknown as VacancyDto;
+const makeVacancy = (id: string): VacancyDto => ({ id }) as VacancyDto;
 
 let mockHookState: HookModel;
 
@@ -120,7 +117,7 @@ jest.mock("../../../components/LanguageMenu", () => {
       cancelLabel: string;
       onClose: () => void;
       onSelect: (next: string) => void;
-      theme: unknown;
+      theme: object;
     }) => {
       if (!props.visible) return null;
 
@@ -148,7 +145,7 @@ jest.mock("../components", () => {
       languageLabel: string;
       onOpenLanguage: () => void;
       onToggleTheme: () => void;
-      theme: unknown;
+      theme: object;
     }) => (
       <RN.View testID="home.topbar">
         <RN.Text testID="home.topbar.title">{props.title}</RN.Text>
@@ -167,7 +164,7 @@ jest.mock("../components", () => {
       onChange: (next: string) => void;
       placeholder: string;
       onOpenFilters: () => void;
-      theme: unknown;
+      theme: object;
     }) => (
       <RN.View testID="home.searchbar">
         <RN.Text testID="home.searchbar.value">{props.value}</RN.Text>
@@ -181,7 +178,7 @@ jest.mock("../components", () => {
       </RN.View>
     ),
 
-    HomeSectionHeader: (props: { title: string; countLabel: string; theme: unknown }) => (
+    HomeSectionHeader: (props: { title: string; countLabel: string; theme: object }) => (
       <RN.View testID="home.sectionHeader">
         <RN.Text testID="home.sectionHeader.title">{props.title}</RN.Text>
         <RN.Text testID="home.sectionHeader.count">{props.countLabel}</RN.Text>
@@ -195,11 +192,11 @@ jest.mock("../components", () => {
       t: HookModel["t"];
       isAuthed: boolean;
       onOpen: (vacancyId: string) => void;
-      theme: unknown;
+      theme: object;
     }) => (
       <RN.Pressable
         testID={`vacancy.card.${props.item.id}`}
-        onPress={() => props.onOpen(props.item.id)}
+        onPress={() => props.onOpen(String(props.item.id))}
       >
         <RN.Text>{String(props.item.id)}</RN.Text>
       </RN.Pressable>
@@ -214,7 +211,7 @@ jest.mock("../components", () => {
       title: string;
       resetLabel: string;
       applyLabel: string;
-      theme: unknown;
+      theme: object;
     }) => {
       if (!props.visible) return null;
 
@@ -303,6 +300,12 @@ describe("HomeScreen", () => {
   });
 
   test("renders basic layout when theme exists", () => {
+    setBaseHookState({
+      items: [makeVacancy("v1")],
+      listState: { isFetching: false, isError: false },
+      initialLoading: false,
+    });
+
     const { getByTestId } = render(<HomeScreen />);
 
     expect(getByTestId("home.topbar")).toBeTruthy();

@@ -27,6 +27,7 @@ export function GuestActions(props: Props): JSX.Element {
       </View>
 
       <Pressable
+        testID="profile.guest.login"
         onPress={onLogin}
         style={({ pressed }) => [
           styles.primaryBtn,
@@ -38,6 +39,7 @@ export function GuestActions(props: Props): JSX.Element {
       </Pressable>
 
       <Pressable
+        testID="profile.guest.register"
         onPress={onRegister}
         style={({ pressed }) => [
           styles.secondaryBtn,

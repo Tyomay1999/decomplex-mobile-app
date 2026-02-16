@@ -12,7 +12,10 @@ export function LoginScreen(): JSX.Element {
   const theme = h.theme;
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: theme?.background ?? "#F5F5F5" }]}>
+    <SafeAreaView
+      testID="login.screen"
+      style={[styles.safe, { backgroundColor: theme?.background ?? "#F5F5F5" }]}
+    >
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
