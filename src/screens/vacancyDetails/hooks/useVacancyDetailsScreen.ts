@@ -250,6 +250,43 @@ export function useVacancyDetailsScreen(): UseVacancyDetailsScreen {
     setFormError(null);
     Keyboard.dismiss();
 
+    if (Platform.OS === "web" && typeof window !== "undefined") {
+      const w = window as unknown as { __E2E_FILE__?: unknown };
+      const injected = w.__E2E_FILE__ as
+        | { dataUrl?: unknown; name?: unknown; type?: unknown }
+        | undefined;
+
+      const dataUrl = typeof injected?.dataUrl === "string" ? injected.dataUrl : null;
+
+      if (dataUrl) {
+        const name =
+          typeof injected?.name === "string" && injected.name.trim() ? injected.name : "resume.pdf";
+
+        const mimeType =
+          typeof injected?.type === "string" && injected.type.trim()
+            ? injected.type
+            : "application/pdf";
+
+        const size = (() => {
+          const comma = dataUrl.indexOf(",");
+          if (comma < 0) return undefined;
+
+          const base64 = dataUrl.slice(comma + 1);
+          const bytes = Math.floor((base64.length * 3) / 4);
+          return Number.isFinite(bytes) ? bytes : undefined;
+        })();
+
+        const maxBytes = 5 * 1024 * 1024;
+        if (typeof size === "number" && size > maxBytes) {
+          setFormError(t("vacancy.fileTooLarge"));
+          return;
+        }
+
+        setPickedFile({ uri: dataUrl, name, type: mimeType, size });
+        return;
+      }
+    }
+
     const res = await DocumentPicker.getDocumentAsync({
       type: [
         "application/pdf",

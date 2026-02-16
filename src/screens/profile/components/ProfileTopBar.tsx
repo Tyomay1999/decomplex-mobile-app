@@ -32,6 +32,7 @@ export function ProfileTopBar(props: Props): JSX.Element {
         <Text style={[styles.topTitle, { color: theme.textPrimary }]}>{title}</Text>
 
         <Pressable
+          testID="profile.openLanguage"
           onPress={onOpenLanguage}
           style={({ pressed }) => [
             styles.langBtn,

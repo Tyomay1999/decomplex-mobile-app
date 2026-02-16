@@ -103,6 +103,7 @@ jest.mock("../../../../app/ThemeProvider", () => {
     background: "#f5f5f5",
     primary: "#3b82f6",
     textPrimary: "#111111",
+
     textSecondary: "#666666",
     textTertiary: "#999999",
   };

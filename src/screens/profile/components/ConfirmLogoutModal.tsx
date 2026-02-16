@@ -25,8 +25,9 @@ export function ConfirmLogoutModal({
 }): JSX.Element {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
-      <Pressable style={s.overlay} onPress={onCancel}>
+      <Pressable testID="profile.logoutModal.overlay" style={s.overlay} onPress={onCancel}>
         <Pressable
+          testID="profile.logoutModal.sheet"
           onPress={(e) => e.stopPropagation()}
           style={[
             s.sheet,
@@ -47,6 +48,7 @@ export function ConfirmLogoutModal({
           <View style={s.actions}>
             <Pressable
               disabled={loading}
+              testID="profile.logoutModal.cancel"
               onPress={onCancel}
               style={({ pressed }) => [
                 s.btn,
@@ -61,6 +63,7 @@ export function ConfirmLogoutModal({
             </Pressable>
 
             <Pressable
+              testID="profile.logoutModal.confirm"
               disabled={loading}
               onPress={onConfirm}
               style={({ pressed }) => [

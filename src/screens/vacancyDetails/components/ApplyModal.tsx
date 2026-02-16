@@ -61,6 +61,12 @@ type Props = {
   uploadHint: string;
 };
 
+type OverlayPressEvent = {
+  target?: unknown;
+  currentTarget?: unknown;
+  stopPropagation?: () => void;
+};
+
 export function ApplyModal(props: Props): JSX.Element {
   const {
     theme,
@@ -95,7 +101,9 @@ export function ApplyModal(props: Props): JSX.Element {
     onClose();
   };
 
-  const handleOverlayPress = () => {
+  const handleOverlayPress = (e: OverlayPressEvent) => {
+    if (e?.target && e?.currentTarget && e.target !== e.currentTarget) return;
+
     Keyboard.dismiss();
     onClose();
   };
@@ -114,7 +122,7 @@ export function ApplyModal(props: Props): JSX.Element {
         >
           <Pressable
             testID="applyModal.card"
-            onPress={(e) => e.stopPropagation()}
+            onPress={(e) => (e as unknown as OverlayPressEvent)?.stopPropagation?.()}
             style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.border }]}
           >
             <View style={styles.header}>

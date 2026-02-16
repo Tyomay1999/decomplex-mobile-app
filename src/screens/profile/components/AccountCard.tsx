@@ -54,6 +54,7 @@ export function AccountCard(props: Props): JSX.Element {
       </View>
 
       <Pressable
+        testID="profile.account.myApplications"
         onPress={onMyApplications}
         style={({ pressed }) => [
           styles.secondaryBtn,
@@ -67,6 +68,7 @@ export function AccountCard(props: Props): JSX.Element {
       </Pressable>
 
       <Pressable
+        testID="profile.account.logout"
         onPress={onLogout}
         style={({ pressed }) => [
           styles.secondaryBtn,

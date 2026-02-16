@@ -43,7 +43,7 @@ export function ProfileScreen(): JSX.Element {
   const languageLabel = p.t(`auth.language.${p.language}`, String(p.language).toUpperCase());
 
   return (
-    <View style={[s.container, { backgroundColor: p.theme.background }]}>
+    <View testID="profile.screen" style={[s.container, { backgroundColor: p.theme.background }]}>
       <ProfileTopBar
         title={p.t("profile.title", "Profile")}
         languageLabel={languageLabel}

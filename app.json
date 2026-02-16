@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "decomplex-mobile-app",
+    "name": "Tyomay",
     "slug": "decomplex-mobile-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -13,9 +13,13 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "icon": "./assets/icon.png"
     },
     "android": {
+      "package": "com.decomplex.mobile",
+      "versionCode": 1,
+      "icon": "./assets/icon.png",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -31,6 +35,14 @@
     "experiments": {
       "baseUrl": "/"
     },
-    "plugins": ["expo-secure-store", "expo-localization"]
+    "plugins": [
+      "expo-secure-store",
+      "expo-localization"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "99ef46a0-c8c2-4bec-adfb-3dd727a7f793"
+      }
+    }
   }
 }
